@@ -6,7 +6,7 @@
 # All q >= 3, d >= 2
 
 Zero-dependency constructive Lean 4.31.0 formalization (0 Mathlib, 0 sorry, 0 Classical.choice)
-for AIRR.SCIENCE paper `ARR-2026-GZN4J52NM3R0Y13F` by Lluis Eriksson (2026).
+for AIRR.SCIENCE paper `ARR-2026-6D008BRN068VKAK4` by Lluis Eriksson (2026).
 
 All 20 audited theorems use ONLY Lean 4 core axioms (`propext`, `Quot.sound`) or zero axioms,
 audited via `#print axioms` in `AuditAxioms.lean`. All non-line drop profiles `dropC49`

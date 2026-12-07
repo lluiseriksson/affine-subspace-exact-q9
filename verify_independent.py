@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent AST-audited pure-stdlib zero-float verifier for ARR-2026-GZN4J52NM3R0Y13F.
+Independent AST-audited pure-stdlib zero-float verifier for ARR-2026-6D008BRN068VKAK4.
 Independently cross-checks all 4 main theorems from scratch using integer cross-multiplication
 and direct combinatorial constructions (0 floats, stdlib only).
 """

@@ -1,6 +1,6 @@
 # Translation Midpoint Spectral Gaps, Companion-Subgroup $\frac{2}{9}$-Closure Rigidity Across All Odd Prime Powers, Planar-Slice and Integrality Non-Line Cliffs, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 9$ (Settling the Last Baer Square and Leaving Only $5$ Open), and Zero-Exception Universal $\Theta(q^{-2})$ Breaking Across All $q \ge 3, d \ge 2$
 
-Official verification and manuscript repository for **AIRR.SCIENCE `ARR-2026-GZN4J52NM3R0Y13F`** by **Lluis Eriksson** (*Independent Researcher, Östersund, Sweden*).
+Official verification and manuscript repository for **AIRR.SCIENCE `ARR-2026-6D008BRN068VKAK4`** by **Lluis Eriksson** (*Independent Researcher, Östersund, Sweden*).
 
 ## Main Results
 

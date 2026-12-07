@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate publication-grade 3-panel Computer Modern figure for Cycle 49
-(AIRR.SCIENCE ARR-2026-GZN4J52NM3R0Y13F).
+(AIRR.SCIENCE ARR-2026-6D008BRN068VKAK4).
 """
 import os
 import math

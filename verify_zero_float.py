@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Primary AST-audited pure-stdlib zero-float verifier for ARR-2026-GZN4J52NM3R0Y13F.
+Primary AST-audited pure-stdlib zero-float verifier for ARR-2026-6D008BRN068VKAK4.
 
 Verifies all 4 main theorems of:
   "Translation Midpoint Spectral Gaps, Companion-Subgroup 2/9-Closure Rigidity Across All
