@@ -301,7 +301,7 @@ def check_1_theorem_1_midpoint_and_2_9_closure() -> None:
 
 def check_2_theorem_2_slice_and_integrality_cliffs() -> None:
     # Verify key boosted drops across q in {4, 5, 7, 8, 9, 11}:
-    # Check q=9, k=14 line-free jump (> 0.185 vs Cycle 48's 0.0893)
+    # Check q=9, k=14 line-free jump (164/1521 ~= 0.1078, +20.7% vs Cycle 48's 0.0893)
     d9_14 = drop_c49(9, 14, 2, 2, 8)
     assert d9_14 == Fraction(164, 1521), f"q=9 k=14 drop={d9_14}"
     d8_13 = drop_c49(8, 13, 2, 2, 7)
@@ -318,7 +318,7 @@ def check_2_theorem_2_slice_and_integrality_cliffs() -> None:
             f_d = Fraction((q - 1) * (q ** (d - 2)), q ** (d + 1) - 1)
             f_d1 = Fraction((q - 1) * (q ** (d - 1)), q ** (d + 2) - 1)
             assert f_d > f_d1
-    print("[PASS] Check 2: Theorem 2 verified (exact kappa=1, integrality B5, Case A2 planar-slice cliffs > 2x on q=7,8,9)")
+    print("[PASS] Check 2: Theorem 2 verified (exact kappa=1, integrality B5, Case A2 planar-slice cliffs: +20.7% at q=9, +34.2% at q=8, +9.1% at q=7)")
 
 
 # ============================================================================

@@ -133,10 +133,10 @@ ax.bar(open_idx - w/2, frac_d2[:5], width=w, color="#2563eb", edgecolor="#1e293b
 ax.bar(open_idx + w/2, frac_d3[:5], width=w, color="#f59e0b", edgecolor="#1e293b", linewidth=0.6,
        zorder=3, label=r"Open $5$: $1/C(q)$ ($d \geq 3$)")
 
-set_idx = np.arange(5, 8)
-cols_set = ["#dc2626", "#059669", "#047857"]
-ax.bar(set_idx, [1.0]*3, width=0.60, color=cols_set, edgecolor="#1e293b", linewidth=0.65,
-       zorder=3, label=r"Exact $\lambda^*_q = c_q(d,0)$ ($\forall d \geq 2$)")
+ax.bar([5], [1.0], width=0.60, color="#dc2626", edgecolor="#1e293b", linewidth=0.65,
+       zorder=3, label=r"New Exact $q=9$ (Last Baer)")
+ax.bar([6, 7], [1.0, 1.0], width=0.60, color=["#059669", "#047857"], edgecolor="#1e293b", linewidth=0.65,
+       zorder=3, label=r"Exact $q \geq 11$ ($\forall d \geq 2$)")
 
 ann_c = [
     (0,              1/12 + 0.025, r"$1/12$"),

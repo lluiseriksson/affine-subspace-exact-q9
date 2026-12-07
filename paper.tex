@@ -262,13 +262,13 @@ Let $W \in \Aff_q(n, d + 1)$ be a uniformly random $(d + 1)$-flat, let $K := |W 
 
 \begin{lemma}[Free Paley--Zygmund Line-Measure Quadratic Weighting \& Concave Duality]
 \label{lem:pz_dual}
-Fix a prime power $q \ge 4$, $d \ge d_0 \ge 2$, $\eta_0 \in (0, \frac{1}{4})$, and $A \subseteq \F_q^n$ outside the $\eta_0$-stability regime ($\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$). Set $m_2 := \frac{q^3 - 1}{q^3}$, $m_{d_0} := 1$ for $d_0 \ge 3$, $\mu_Y(\lambda) := (1 - q^{-d_0})\lambda$, $M(\lambda) := q(q - 1) + \mu_Y(\lambda)$, and $P_{q, d_0, \eta_0}(\lambda) := \frac{(1 - \eta_0) m_{d_0} \lambda^2}{M(\lambda)}$. Then:
+Fix a prime power $q \ge 4$, integers $d, d_0$ with either $d = d_0 = 2$ (setting $m_2 := \frac{q^3 - 1}{q^3}$) or $d \ge d_0 \ge 3$ (setting $m_{d_0} := 1$), $\eta_0 \in (0, \frac{1}{4})$, and $A \subseteq \F_q^n$ outside the $\eta_0$-stability regime ($\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$). Set $\mu_Y(\lambda) := (1 - q^{-d_0})\lambda$, $M(\lambda) := q(q - 1) + \mu_Y(\lambda)$, and $P_{q, d_0, \eta_0}(\lambda) := \frac{(1 - \eta_0) m_{d_0} \lambda^2}{M(\lambda)}$. Then:
 \begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
   \item \emph{(Zero-error finite-$n$ line expectation)} For every finite $n \ge d + 1$, $\E[L_{\mathrm{full}}(W)] \le \frac{(1 - \eta_0) m_{d_0} \lambda^2}{q(q - 1)}$.
-  \item \emph{(Free quadratic weighting on $E_{\mathrm{hasline}}$)} As $n \to \infty$ (with $O(q^{-n})$ finite-$n$ slack),
+  \item \emph{(Free quadratic weighting on $E_{\mathrm{hasline}}$)} As $n \to \infty$ (with $O(q^{-n})$ finite-$n$ slack), for every $\lambda > 0$,
   \begin{equation}
   \label{eq:pz_free_weight}
-    \Prob(E_{\mathrm{line}}) + \sum_{u \ge 1} \left(1 - \frac{u}{M(\lambda)}\right)^2 \Prob\bigl(E_{\mathrm{hasline}} \cap \{K = q + u\}\bigr) \le P_{q, d_0, \eta_0}(\lambda).
+    \Prob(E_{\mathrm{line}}) + \sum_{u = 1}^{q} \left(1 - \frac{u}{M(\lambda)}\right)^2 \Prob\bigl(E_{\mathrm{hasline}} \cap \{K = q + u\}\bigr) \le P_{q, d_0, \eta_0}(\lambda).
   \end{equation}
   \item \emph{(Concave quadratic moment duality with PZ weights)} Suppose $K_0 \ge 2 q$, $[\lambda_a, \lambda_b] \subset (0, \infty)$ with $M_{\min} := M(\lambda_a)$, target $\tau > 0$, and rational $(c_0, c_1, c_2^-, \gamma)$ with $c_2^- > 0, \gamma \ge 0$ satisfy:
   \begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.8em,itemsep=1pt]
@@ -291,15 +291,16 @@ Fix a prime power $q \ge 4$, $d \ge d_0 \ge 2$, $\eta_0 \in (0, \frac{1}{4})$, a
 \]
 
 \medskip
-\noindent\textbf{Part (ii).} For any fixed full line $\ell \subseteq A$, let $Y_\ell := |(W \setminus \ell) \cap A| = K - q$ conditioned on $\ell \subseteq W$. Every $z \in A \setminus \ell$ lies in $W$ with conditional probability $\frac{q^d - 1}{q^{n-1} - 1}$, so $\E[Y_\ell \mid \ell \subseteq W] = \mu_Y(\lambda)(1 + O(q^{-n}))$ (with $1 - q^{-d} \ge 1 - q^{-d_0}$). Every $2$-plane $\Pi \supset \ell$ contains at most $q(q - 1)$ points outside $\ell$, so each $z_1 \in A \setminus \ell$ shares a $2$-plane through $\ell$ with at most $q(q - 1) - 1$ other points of $A \setminus \ell$, giving $\E[Y_\ell^2 \mid \ell \subseteq W] \le q(q - 1)\mu_Y + \mu_Y^2$ (up to $O(q^{-n})$). Because $(1 - (K - q)/M)^2 \ge 0$ everywhere and $L_{\mathrm{full}}(W) \ge 1$ on $E_{\mathrm{line}} \cup E_{\mathrm{hasline}}$, summing over all $\ell \subseteq A$ yields
+\noindent\textbf{Part (ii).} Set $Q := q(q - 1)$, $\tilde{\mu}_Y(\lambda) := (1 - q^{-d})\lambda \ge \mu_Y(\lambda)$, and $M_{\mathrm{true}} := Q + \tilde{\mu}_Y(\lambda) \ge M(\lambda)$. For any fixed full line $\ell \subseteq A$, let $Y_\ell := |(W \setminus \ell) \cap A| = K - q$ conditioned on $\ell \subseteq W$. Every $z \in A \setminus \ell$ lies in $W$ with conditional probability $\frac{q^d - 1}{q^{n-1} - 1}$, so $\E[Y_\ell \mid \ell \subseteq W] = \tilde{\mu}_Y(\lambda)(1 + O(q^{-n}))$. Every $2$-plane $\Pi \supset \ell$ contains at most $Q$ points outside $\ell$, so each $z_1 \in A \setminus \ell$ shares a $2$-plane through $\ell$ with at most $Q - 1$ other points of $A \setminus \ell$, giving $\E[Y_\ell^2 \mid \ell \subseteq W] \le Q\tilde{\mu}_Y + \tilde{\mu}_Y^2$ (up to $O(q^{-n})$). Because $1 \le u \le q < Q < M(\lambda) \le M_{\mathrm{true}}$ implies $0 < 1 - \frac{u}{M(\lambda)} \le 1 - \frac{u}{M_{\mathrm{true}}}$, and $(1 - (K - q)/M_{\mathrm{true}})^2 \ge 0$ everywhere with $L_{\mathrm{full}}(W) \ge 1$ on $E_{\mathrm{line}} \cup E_{\mathrm{hasline}}$, summing over all $\ell \subseteq A$ yields
 \begin{align*}
-  \Prob(E_{\mathrm{line}}) &+ \sum_{u \ge 1} \Bigl(1 - \frac{u}{M}\Bigr)^2 \Prob\bigl(E_{\mathrm{hasline}} \cap \{K = q + u\}\bigr) \\
-  &\le \E\Bigl[L_{\mathrm{full}}(W) \cdot \Bigl(1 - \frac{K - q}{M}\Bigr)^2\Bigr] \\
-  &\le \E\bigl[L_{\mathrm{full}}(W)\bigr] \cdot \left(1 - \frac{2\mu_Y}{M} + \frac{q(q - 1)\mu_Y + \mu_Y^2}{M^2}\right) \\
-  &= \E\bigl[L_{\mathrm{full}}(W)\bigr] \cdot \frac{q(q - 1)}{q(q - 1) + \mu_Y}
+  \Prob(E_{\mathrm{line}}) &+ \sum_{u = 1}^{q} \Bigl(1 - \frac{u}{M(\lambda)}\Bigr)^2 \Prob\bigl(E_{\mathrm{hasline}} \cap \{K = q + u\}\bigr) \\
+  &\le \E\Bigl[L_{\mathrm{full}}(W) \cdot \Bigl(1 - \frac{K - q}{M_{\mathrm{true}}}\Bigr)^2\Bigr] \\
+  &\le \E\bigl[L_{\mathrm{full}}(W)\bigr] \cdot \left(1 - \frac{2\tilde{\mu}_Y}{M_{\mathrm{true}}} + \frac{Q\tilde{\mu}_Y + \tilde{\mu}_Y^2}{M_{\mathrm{true}}^2}\right) \\
+  &= \E\bigl[L_{\mathrm{full}}(W)\bigr] \cdot \frac{Q}{M_{\mathrm{true}}}
+  \le \E\bigl[L_{\mathrm{full}}(W)\bigr] \cdot \frac{Q}{M(\lambda)}
   \le P_{q, d_0, \eta_0}(\lambda),
 \end{align*}
-using the exact identity $M^2 - 2 M \mu_Y + (Q \mu_Y + \mu_Y^2) = Q M$ for $M = Q + \mu_Y$ (\texttt{thm3\_\allowbreak pz\_\allowbreak line\_measure\_\allowbreak quadratic\_\allowbreak identity}).
+using the exact identity $M_{\mathrm{true}}^2 - 2 M_{\mathrm{true}} \tilde{\mu}_Y + (Q \tilde{\mu}_Y + \tilde{\mu}_Y^2) = Q M_{\mathrm{true}}$ (\texttt{thm3\_\allowbreak pz\_\allowbreak line\_measure\_\allowbreak quadratic\_\allowbreak identity}).
 
 \medskip
 \noindent\textbf{Part (iii).} By~\texttt{thm3\_\allowbreak parabola\_\allowbreak peak\_\allowbreak identity} and strict monotonicity of $\mathrm{drop}_{\mathrm{JP}}(q, k)$ (\texttt{thm3\_\allowbreak drop\_\allowbreak jp\_\allowbreak strictly\_\allowbreak increasing}), Condition~(a) certifies all $k > K_0$ to $+\infty$ for both $E_{\mathrm{linefree}}$ and $E_{\mathrm{hasline}}$ (since $-\gamma(1 - u/M)^2 \le 0$). For $1 \le u \le q < M_{\min} \le M(\lambda)$, we have $(1 - u/M(\lambda))^2 \ge (1 - u/M_{\min})^2$, so Conditions~(a)--(c) imply the pointwise inequality
@@ -345,7 +346,7 @@ For every prime power $q \ge 9$ and every $d \ge 2$, Theorem~\ref{thm:exact_q9} 
 \begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=1pt]
   \item \emph{$q = 3$, all $d \ge 2$:} By~\cite{ErikssonCoprime2026}, $\lambda^*_3(d, 1) \le \frac{809}{1250} < \frac{2}{3} - \frac{1}{12 \cdot 3^2} < \frac{2}{3} - \frac{1}{19 \cdot 3^2}$.
   \item \emph{$q = 8$ ($\eta_0 = \frac{196}{1000}$, Theorem~1 of~\cite{ErikssonQ13_2026}) and $q = 7$ ($\eta_0 = \frac{222}{1000}$, Theorem~\ref{thm:two_ninths}):} Single-piece Lemma~\ref{lem:pz_dual} certificates plus Subcase~2b strictly beat $\frac{1}{2 q^2}$ for both $d = 2$ and all $d \ge 3$ (Table~\ref{tab:o1_duals}; \texttt{thm4\_\allowbreak q7\_\allowbreak q8\_\allowbreak half\_\allowbreak gap\_\allowbreak verified}).
-  \item \emph{$q = 5$ ($\eta_0 = \frac{222}{1000}$) and $q = 4$ ($\eta_0 = \frac{193}{1000}$, Theorem~1 of~\cite{ErikssonQ13_2026}):} Two-piece (resp.\ single-piece) Lemma~\ref{lem:pz_dual} certificates plus Subcase~2b strictly beat $\frac{1}{5 q^2}$ ($q = 5, d = 2$), $\frac{1}{4 q^2}$ ($q = 5, d \ge 3$), $\frac{1}{19 q^2}$ ($q = 4, d = 2$---the first-ever $O(1)$-constant breaking of $q = 4, d = 2$, completing zero-exception breaking across all $q \ge 3, d \ge 2$!), and $\frac{1}{6 q^2}$ ($q = 4, d \ge 3$), all kernel-verified in \texttt{thm4\_\allowbreak q5\_\allowbreak q4\_\allowbreak q3\_\allowbreak zero\_\allowbreak exception\_\allowbreak all\_\allowbreak d2\_\allowbreak verified}. \qedhere
+  \item \emph{$q = 5$ ($\eta_0 = \frac{222}{1000}$) and $q = 4$ ($\eta_0 = \frac{193}{1000}$, Theorem~1 of~\cite{ErikssonQ13_2026}):} Two-piece Lemma~\ref{lem:pz_dual} certificates (for $q = 5, d = 2$ and both $q = 4$ regimes) and a single-piece certificate (for $q = 5, d \ge 3$), combined with Subcase~2b, strictly beat $\frac{1}{5 q^2}$ ($q = 5, d = 2$), $\frac{1}{4 q^2}$ ($q = 5, d \ge 3$), $\frac{1}{19 q^2}$ ($q = 4, d = 2$---the first-ever $O(1)$-constant breaking of $q = 4, d = 2$, completing zero-exception breaking across all $q \ge 3, d \ge 2$!), and $\frac{1}{6 q^2}$ ($q = 4, d \ge 3$), all kernel-verified in \texttt{thm4\_\allowbreak q5\_\allowbreak q4\_\allowbreak q3\_\allowbreak zero\_\allowbreak exception\_\allowbreak all\_\allowbreak d2\_\allowbreak verified}. \qedhere
 \end{enumerate}
 \end{proof}
 

@@ -628,7 +628,7 @@ theorem thm1_companion_subgroup_and_2_9_threshold {R : Type} [OrderedCommRing R]
     (evalR t rzero ((.const 1 - .varX) - .const 2 * .varX) = evalR t rzero (.const 1 - .const 3 * .varX)) ∧
     (evalR t rzero (.const 2 - .const 9 * (.varX * (.const 1 - .varX))) =
      evalR t rzero ((.const 3 * .varX - .const 1) * (.const 3 * .varX - .const 2))) ∧
-    -- F_9 = F_3[i] (i^2 = -1), g = (1, 1), s0 = 1 - g = (0, 2), s0 - 1 = (2, 2), inv(s0 - 1) = (1, 1) -> s0' = (1, 2):
+    -- F_9 = F_3[i] (i^2 = -1), g = (1, 1), s0 = 1 - g = (0, 2), s0 - 1 = (2, 2), inv(s0 - 1) = (1, 2) -> s0' = (2, 2):
     -- Check s0' * g = -s0 (i.e. s0'/s0 = -g^{-1}) and order(g) = 8:
     (let mul9 := fun (u v : Nat × Nat) => ((u.1 * v.1 + 2 * u.2 * v.2) % 3, (u.1 * v.2 + u.2 * v.1) % 3)
      let g : Nat × Nat := (1, 1)
@@ -1104,9 +1104,19 @@ def checkPieceTailAndEndpoints (q d0 K0 : Nat) (keepQ targ : Q) (p : DualPiece) 
     qLt targ val
   tailOk && peakOk && lineOk && checkEp p.lamA && checkEp p.lamB
 
-def checkFullCert (q d0 K0 : Nat) (keepQ t targ : Q) (sN sD : Int) (pieces : List DualPiece) : Bool :=
+def checkStitching (lamCur lamEnd : Q) : List DualPiece → Bool
+  | [] => qEq lamCur lamEnd
+  | p :: rest =>
+    qLt (qOfInt 0) p.c2n && qLe (qOfInt 0) p.gam &&
+    qEq p.lamA lamCur && qLt p.lamA p.lamB &&
+    checkStitching p.lamB lamEnd rest
+
+def checkFullCert (q d0 K0 : Nat) (keepQ lamMin t targ : Q) (sN sD : Int) (pieces : List DualPiece) : Bool :=
   let qi : Int := q
   let exc := qNorm (qi - 1) (qi * (qi ^ (d0 + 1) - 1))
+  let lamMax := qAdd (qOfInt qi) t
+  -- 0. Nonempty pieces, c2n > 0, gam >= 0, and exact contiguous stitching [lamMin, q + t]
+  let stitchOk := !(pieces.isEmpty) && checkStitching lamMin lamMax pieces
   -- 1. k = 0 .. q (line-free only, forced to WHNF strictly once per k)
   let lowOk := allNat (q + 1) (fun kn =>
     let k : Int := kn
@@ -1144,7 +1154,7 @@ def checkFullCert (q d0 K0 : Nat) (keepQ t targ : Q) (sN sD : Int) (pieces : Lis
     let sub2bOk := decide (ucut ≥ qi) && intOk && qLt targ (qSub F exc)
     -- 4. Tail k = 2q+1..K0, parabola peak, single-line k=q, and concave endpoints for every piece
     let piecesOk := pieces.all (checkPieceTailAndEndpoints q d0 K0 keepQ targ)
-    lowOk && midOk && sub2bOk && piecesOk
+    stitchOk && lowOk && midOk && sub2bOk && piecesOk
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 1200000 in
@@ -1156,16 +1166,16 @@ theorem thm3_q11_and_q9_exact_all_d_ge_2_verified :
     (partialProdNum 11 8 * (10 * 11 ^ 8 - 1) * 121 > 109 * partialProdDen 11 8 * (10 * 11 ^ 8) ∧
      partialProdNum 9 8 * (8 * 9 ^ 8 - 1) * 81 > 71 * partialProdDen 9 8 * (8 * 9 ^ 8)) ∧
     -- q = 11, d = 2 EXACT:
-    checkFullCert 11 2 450 ⟨778, 1000⟩ ⟨17, 20⟩ ⟨10, 1331⟩ 1 1
+    checkFullCert 11 2 450 ⟨778, 1000⟩ ⟨1200, 121⟩ ⟨17, 20⟩ ⟨10, 1331⟩ 1 1
       [⟨⟨1200, 121⟩, ⟨237, 20⟩, ⟨-91, 3125⟩, ⟨39, 5000⟩, ⟨173, 10000000⟩, ⟨347, 6250⟩⟩] = true ∧
     -- q = 11, ALL d >= 3 EXACT:
-    checkFullCert 11 3 450 ⟨778, 1000⟩ ⟨17, 20⟩ ⟨1, 121⟩ 1 1
+    checkFullCert 11 3 450 ⟨778, 1000⟩ ⟨109, 11⟩ ⟨17, 20⟩ ⟨1, 121⟩ 1 1
       [⟨⟨109, 11⟩, ⟨237, 20⟩, ⟨-711, 25000⟩, ⟨779, 100000⟩, ⟨173, 10000000⟩, ⟨111, 2000⟩⟩] = true ∧
     -- q = 9 (LAST BAER SQUARE!), d = 2 EXACT:
-    checkFullCert 9 2 400 ⟨778, 1000⟩ ⟨4, 5⟩ ⟨8, 729⟩ 1 1
+    checkFullCert 9 2 400 ⟨778, 1000⟩ ⟨640, 81⟩ ⟨4, 5⟩ ⟨8, 729⟩ 1 1
       [⟨⟨640, 81⟩, ⟨49, 5⟩, ⟨-1, 32⟩, ⟨1033, 100000⟩, ⟨311, 10000000⟩, ⟨6079, 100000⟩⟩] = true ∧
     -- q = 9 (LAST BAER SQUARE!), ALL d >= 3 EXACT:
-    checkFullCert 9 3 400 ⟨778, 1000⟩ ⟨4, 5⟩ ⟨1, 81⟩ 1 1
+    checkFullCert 9 3 400 ⟨778, 1000⟩ ⟨71, 9⟩ ⟨4, 5⟩ ⟨1, 81⟩ 1 1
       [⟨⟨71, 9⟩, ⟨49, 5⟩, ⟨-30041, 1000000⟩, ⟨2063, 200000⟩, ⟨1543, 50000000⟩, ⟨60731, 1000000⟩⟩] = true := by
   decide
 
@@ -1209,16 +1219,16 @@ set_option maxHeartbeats 1200000 in
     BOTH `q = 8` (`η_0 = 196/1000`) AND `q = 7` (`η_0 = 222/1000`). -/
 theorem thm4_q7_q8_half_gap_verified :
     -- q = 8, d = 2: 1/(2*64) = 1/128
-    checkFullCert 8 2 350 ⟨804, 1000⟩ ⟨17, 20⟩ ⟨1, 128⟩ 1 1
+    checkFullCert 8 2 350 ⟨804, 1000⟩ ⟨111, 16⟩ ⟨17, 20⟩ ⟨1, 128⟩ 1 1
       [⟨⟨111, 16⟩, ⟨177, 20⟩, ⟨-797, 20000⟩, ⟨173, 12500⟩, ⟨71, 1250000⟩, ⟨1737, 25000⟩⟩] = true ∧
     -- q = 8, d >= 3: 1/128
-    checkFullCert 8 3 350 ⟨804, 1000⟩ ⟨17, 20⟩ ⟨1, 128⟩ 1 1
+    checkFullCert 8 3 350 ⟨804, 1000⟩ ⟨111, 16⟩ ⟨17, 20⟩ ⟨1, 128⟩ 1 1
       [⟨⟨111, 16⟩, ⟨177, 20⟩, ⟨-37841, 1000000⟩, ⟨2737, 200000⟩, ⟨5549, 100000000⟩, ⟨68751, 1000000⟩⟩] = true ∧
     -- q = 7, d = 2: 1/(2*49) = 1/98
-    checkFullCert 7 2 320 ⟨778, 1000⟩ ⟨4, 5⟩ ⟨1, 98⟩ 1 1
+    checkFullCert 7 2 320 ⟨778, 1000⟩ ⟨83, 14⟩ ⟨4, 5⟩ ⟨1, 98⟩ 1 1
       [⟨⟨83, 14⟩, ⟨39, 5⟩, ⟨-327, 10000⟩, ⟨69, 5000⟩, ⟨9, 156250⟩, ⟨3201, 50000⟩⟩] = true ∧
     -- q = 7, d >= 3: 1/98
-    checkFullCert 7 3 320 ⟨778, 1000⟩ ⟨17, 20⟩ ⟨1, 98⟩ 1 1
+    checkFullCert 7 3 320 ⟨778, 1000⟩ ⟨83, 14⟩ ⟨17, 20⟩ ⟨1, 98⟩ 1 1
       [⟨⟨83, 14⟩, ⟨157, 20⟩, ⟨-3067, 100000⟩, ⟨689, 50000⟩, ⟨9, 156250⟩, ⟨3189, 50000⟩⟩] = true := by
   decide
 
@@ -1230,18 +1240,18 @@ set_option maxHeartbeats 1200000 in
     `O(1)`-constant `Θ(q^{-2})` breaking across ALL `q ≥ 3` and ALL `d ≥ 2`! -/
 theorem thm4_q5_q4_q3_zero_exception_all_d2_verified :
     -- q = 5, d = 2: 1/(5*25) = 1/125 (2-piece)
-    checkFullCert 5 2 260 ⟨778, 1000⟩ ⟨17, 20⟩ ⟨1, 125⟩ 1 1
+    checkFullCert 5 2 260 ⟨778, 1000⟩ ⟨99, 25⟩ ⟨17, 20⟩ ⟨1, 125⟩ 1 1
       [⟨⟨99, 25⟩, ⟨26, 5⟩, ⟨9191, 50000⟩, ⟨-23, 4000⟩, ⟨2501, 5000000⟩, ⟨3031, 20000⟩⟩,
        ⟨⟨26, 5⟩, ⟨117, 20⟩, ⟨-46493, 1000000⟩, ⟨4443, 200000⟩, ⟨1999, 12500000⟩, ⟨33921, 500000⟩⟩] = true ∧
     -- q = 5, d >= 3: 1/(4*25) = 1/100 (1-piece)
-    checkFullCert 5 3 260 ⟨778, 1000⟩ ⟨4, 5⟩ ⟨1, 100⟩ 1 1
+    checkFullCert 5 3 260 ⟨778, 1000⟩ ⟨79, 20⟩ ⟨4, 5⟩ ⟨1, 100⟩ 1 1
       [⟨⟨79, 20⟩, ⟨29, 5⟩, ⟨-3213, 100000⟩, ⟨131, 6250⟩, ⟨289, 2000000⟩, ⟨889, 12500⟩⟩] = true ∧
     -- q = 4, d = 2: 1/(19*16) = 1/304 (2-piece — FIRST-EVER!)
-    checkFullCert 4 2 220 ⟨807, 1000⟩ ⟨17, 20⟩ ⟨1, 304⟩ 4 5
+    checkFullCert 4 2 220 ⟨807, 1000⟩ ⟨227, 76⟩ ⟨17, 20⟩ ⟨1, 304⟩ 4 5
       [⟨⟨227, 76⟩, ⟨43, 10⟩, ⟨3571, 20000⟩, ⟨0, 1⟩, ⟨3, 2500000⟩, ⟨19049, 100000⟩⟩,
        ⟨⟨43, 10⟩, ⟨97, 20⟩, ⟨-70571, 1000000⟩, ⟨9359, 250000⟩, ⟨4943, 10000000⟩, ⟨85151, 1000000⟩⟩] = true ∧
     -- q = 4, d >= 3: 1/(6*16) = 1/96 (2-piece)
-    checkFullCert 4 3 220 ⟨807, 1000⟩ ⟨7, 10⟩ ⟨1, 96⟩ 4 5
+    checkFullCert 4 3 220 ⟨807, 1000⟩ ⟨71, 24⟩ ⟨7, 10⟩ ⟨1, 96⟩ 4 5
       [⟨⟨71, 24⟩, ⟨919, 240⟩, ⟨9263, 50000⟩, ⟨0, 1⟩, ⟨1, 5000000⟩, ⟨753, 4000⟩⟩,
        ⟨⟨919, 240⟩, ⟨47, 10⟩, ⟨-1331, 25000⟩, ⟨877, 25000⟩, ⟨4411, 10000000⟩, ⟨8477, 100000⟩⟩] = true ∧
     -- q = 3 published 809/1250 beats 1/(12*9) and 1/(19*9) for ALL d >= 2:
